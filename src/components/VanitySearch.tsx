@@ -278,13 +278,13 @@ export const VanitySearch: React.FC<VanitySearchProps> = ({
       <div className="bg-white border border-black p-5 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-1">
           <p className="text-[12px] font-bold uppercase tracking-[1.2px] text-[#555555]">
-            MULTI-PATTERN ENGINE
+            CUSTOM ADDRESS FINDER
           </p>
           <h3 className="text-[24px] font-bold leading-[1.33] tracking-[-0.24px] text-black">
-            Vanity address search
+            Find a custom Solana address
           </h3>
           <p className="text-sm text-[#222222]">
-            Search for custom Solana prefixes or suffixes across parallel browser workers.
+            Search for a wallet address that starts or ends with your chosen letters or numbers.
           </p>
         </div>
 
@@ -458,11 +458,11 @@ export const VanitySearch: React.FC<VanitySearchProps> = ({
           <div className="bg-white border border-black p-5 space-y-5">
             <div className="flex items-center justify-between">
               <span className="text-[12px] font-bold uppercase tracking-[1.2px] text-black">
-                COMPUTE ENGINE
+                SPEED SETTINGS
               </span>
 
               <span className="font-mono text-[12px] text-[#555555]">
-                {capabilities?.webgpuSupported ? 'WEBGPU DETECTED' : 'CPU WORKERS'}
+                {capabilities?.webgpuSupported ? 'GPU READY' : 'CPU MODE'}
               </span>
             </div>
 
@@ -488,9 +488,9 @@ export const VanitySearch: React.FC<VanitySearchProps> = ({
                     ? 'bg-black text-white'
                     : 'bg-white text-black hover:bg-[#F7F7F7]'
                 }`}
-                title={!capabilities?.webgpuSupported ? 'WebGPU not detected' : 'Experimental WebGPU shader'}
+                title={!capabilities?.webgpuSupported ? 'GPU mode not supported on this browser' : 'Experimental GPU mode'}
               >
-                WEBGPU
+                GPU
               </button>
               <button
                 type="button"
@@ -509,7 +509,7 @@ export const VanitySearch: React.FC<VanitySearchProps> = ({
             <div className="space-y-2">
               <div className="flex items-center justify-between text-[12px]">
                 <span className="font-bold uppercase tracking-[1.2px] text-[#555555]">
-                  WORKER THREADS
+                  CPU SPEED
                 </span>
                 <span className="font-mono text-black tabular-nums">
                   {threadCount} CORES
@@ -556,30 +556,34 @@ export const VanitySearch: React.FC<VanitySearchProps> = ({
             {/* Live Telemetry */}
             <div className="p-4 bg-[#F7F7F7] border border-[#E5E7EB] space-y-3 font-mono text-[12px]">
               <div className="flex items-center justify-between">
-                <span className="text-[#555555] uppercase">HASH RATE</span>
+                <span className="text-[#555555] uppercase">SPEED</span>
                 <span className="text-black font-bold tabular-nums">
-                  {formatNumber(stats.hashRate)} KEYS/S
+                  {formatNumber(stats.hashRate)} / SEC
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-[#555555] uppercase">ATTEMPTS</span>
+                <span className="text-[#555555] uppercase">CHECKED</span>
                 <span className="text-black tabular-nums">
                   {formatNumber(stats.totalAttempts)}
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-[#555555] uppercase">ELAPSED</span>
+                <span className="text-[#555555] uppercase">TIME</span>
                 <span className="text-[#222222] tabular-nums">
                   {formatTime(stats.elapsedMs)}
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-[#555555] uppercase">BACKEND</span>
+                <span className="text-[#555555] uppercase">MODE</span>
                 <span className="text-black uppercase">
-                  {stats.deviceType}
+                  {stats.deviceType === 'webworker-cpu'
+                    ? 'CPU'
+                    : stats.deviceType === 'webgpu'
+                    ? 'GPU'
+                    : 'READY'}
                 </span>
               </div>
             </div>
@@ -593,14 +597,14 @@ export const VanitySearch: React.FC<VanitySearchProps> = ({
           <div className="space-y-1">
             <div className="flex items-center gap-3">
               <h3 className="text-[18px] font-bold text-black">
-                Matched keypairs
+                Found wallets
               </h3>
               <span className="px-2 py-0.5 border border-black font-mono text-[12px] text-black tabular-nums">
                 {matches.length}
               </span>
             </div>
             <p className="text-sm text-[#555555]">
-              Save or download matched keypairs before closing this tab.
+              Save or download any wallet you want to keep before closing this tab.
             </p>
           </div>
 
@@ -703,9 +707,9 @@ export const VanitySearch: React.FC<VanitySearchProps> = ({
                       <button
                         onClick={() => handleDownloadSingle(kp)}
                         className="h-8 px-3 border border-black bg-black text-white hover:bg-white hover:text-black text-[12px] font-bold uppercase tracking-[1.2px] transition-colors cursor-pointer"
-                        title="Download solana-keygen compatible JSON array"
+                        title="Download backup file"
                       >
-                        KEYPAIR.JSON
+                        SAVE BACKUP
                       </button>
                     </div>
                   </div>

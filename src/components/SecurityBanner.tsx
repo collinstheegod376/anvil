@@ -12,16 +12,16 @@ export const SecurityBanner: React.FC = () => {
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="px-2 py-0.5 border border-white font-mono text-[12px] uppercase tracking-[1.2px]">
-              OFFLINE SAFE
+              100% PRIVATE
             </span>
             <span className="font-mono text-[12px] text-white">
-              ALL KEYS GENERATED LOCALLY IN BROWSER MEMORY. ZERO TELEMETRY OR RPC CALLS.
+              YOUR WALLET IS CREATED ONLY ON YOUR DEVICE. NOTHING IS EVER SENT OR SAVED.
             </span>
             <button
               onClick={() => setExpanded(!expanded)}
               className="underline font-bold uppercase tracking-[1.2px] text-[12px] hover:opacity-80 cursor-pointer"
             >
-              {expanded ? 'HIDE DETAILS' : 'VERIFY OFFLINE'}
+              {expanded ? 'HIDE DETAILS' : 'LEARN MORE'}
             </button>
           </div>
 
@@ -37,23 +37,23 @@ export const SecurityBanner: React.FC = () => {
         {expanded && (
           <div className="mt-4 pt-4 border-t border-white/30 grid grid-cols-1 md:grid-cols-3 gap-4 pb-1">
             <div className="border border-white/40 p-4 space-y-1">
-              <p className="font-bold uppercase tracking-[1.2px]">AIRPLANE MODE</p>
+              <p className="font-bold uppercase tracking-[1.2px]">WORKS OFFLINE</p>
               <p className="font-mono text-[12px] text-white/80 leading-relaxed">
-                Disconnect Wi-Fi or Ethernet after page load. Generation and vanity search run 100% locally.
+                You can turn off Wi-Fi or mobile data after the page loads and everything still works.
               </p>
             </div>
 
             <div className="border border-white/40 p-4 space-y-1">
-              <p className="font-bold uppercase tracking-[1.2px]">SOLANA CLI FORMAT</p>
+              <p className="font-bold uppercase tracking-[1.2px]">READY FOR WALLETS</p>
               <p className="font-mono text-[12px] text-white/80 leading-relaxed">
-                Downloaded JSON files are 64-byte arrays usable directly with solana config set --keypair.
+                Copy your private key into Phantom or Solflare, or download a backup file.
               </p>
             </div>
 
             <div className="border border-white/40 p-4 space-y-1">
-              <p className="font-bold uppercase tracking-[1.2px]">ZERO PERSISTENCE</p>
+              <p className="font-bold uppercase tracking-[1.2px]">NOT SAVED ONLINE</p>
               <p className="font-mono text-[12px] text-white/80 leading-relaxed">
-                Keys live only in tab memory. Save or download any keypair before refreshing or closing.
+                Your keys disappear when you close or refresh this tab. Save them somewhere safe first.
               </p>
             </div>
           </div>

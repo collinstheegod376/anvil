@@ -59,14 +59,14 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Meta & Security Trigger */}
         <div className="flex items-center gap-4">
           <span className="hidden lg:inline font-mono text-[12px] text-[#555555]">
-            0 NETWORK · {cpuCores} THREADS
+            OFFLINE SAFE · {cpuCores} CORES
           </span>
 
           <button
             onClick={onOpenSecurityModal}
             className="h-10 px-4 border border-black bg-white text-black hover:bg-black hover:text-white text-[12px] font-bold uppercase tracking-[1.2px] transition-colors cursor-pointer"
           >
-            SECURITY
+            SAFETY
           </button>
         </div>
       </div>

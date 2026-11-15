@@ -67,14 +67,14 @@ export const RandomGenerator: React.FC = () => {
 
       setVerifyResult({
         success: true,
-        message: 'VALID SOLANA ED25519 KEYPAIR',
+        message: 'VALID SOLANA WALLET',
         derivedPubkey: derived.publicKey,
       });
     } catch (err: unknown) {
       const errorMsg = err instanceof Error ? err.message : String(err);
       setVerifyResult({
         success: false,
-        message: `INVALID KEY FORMAT: ${errorMsg}`,
+        message: `INVALID KEY: ${errorMsg}`,
       });
     }
   };
@@ -85,13 +85,13 @@ export const RandomGenerator: React.FC = () => {
       <div className="bg-white border border-black p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div className="space-y-1">
           <p className="text-[12px] font-bold uppercase tracking-[1.2px] text-[#555555]">
-            INSTANT GENERATION
+            INSTANT WALLET
           </p>
           <h3 className="text-[24px] font-bold leading-[1.33] tracking-[-0.24px] text-black">
-            Random Solana keypair
+            Random Solana wallet
           </h3>
           <p className="text-sm text-[#222222]">
-            Generate an Ed25519 keypair using WebCrypto CSPRNG in local browser memory.
+            Create a brand new Solana wallet address and private key on your device.
           </p>
         </div>
 
@@ -100,7 +100,7 @@ export const RandomGenerator: React.FC = () => {
           disabled={isGenerating}
           className="h-12 px-5 bg-black text-white border border-black hover:bg-white hover:text-black text-[12px] font-bold uppercase tracking-[1.2px] transition-colors cursor-pointer shrink-0 disabled:opacity-30"
         >
-          {isGenerating ? 'GENERATING...' : 'GENERATE KEYPAIR'}
+          {isGenerating ? 'CREATING...' : 'CREATE WALLET'}
         </button>
       </div>
 
@@ -111,7 +111,7 @@ export const RandomGenerator: React.FC = () => {
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <label className="text-[12px] font-bold uppercase tracking-[1.2px] text-black">
-                PUBLIC ADDRESS
+                WALLET ADDRESS
               </label>
               <div className="flex items-center gap-4 font-mono text-[12px]">
                 <a
@@ -150,7 +150,7 @@ export const RandomGenerator: React.FC = () => {
           <div className="pt-6 border-t border-[#E5E7EB] space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <label className="text-[12px] font-bold uppercase tracking-[1.2px] text-black">
-                SECRET KEY — STORE OFFLINE AND NEVER SHARE
+                PRIVATE KEY — KEEP SECRET AND NEVER SHARE
               </label>
 
               <div className="flex items-center gap-2">
@@ -163,7 +163,7 @@ export const RandomGenerator: React.FC = () => {
                         : 'bg-white text-black hover:bg-[#F7F7F7]'
                     }`}
                   >
-                    BASE58
+                    WALLET TEXT
                   </button>
                   <button
                     onClick={() => setActiveSecretFormat('json')}
@@ -173,7 +173,7 @@ export const RandomGenerator: React.FC = () => {
                         : 'bg-white text-black hover:bg-[#F7F7F7]'
                     }`}
                   >
-                    JSON ARRAY
+                    BACKUP FILE
                   </button>
                 </div>
 
@@ -221,11 +221,11 @@ export const RandomGenerator: React.FC = () => {
               onClick={handleDownloadJson}
               className="h-10 px-4 bg-black text-white border border-black hover:bg-white hover:text-black text-[12px] font-bold uppercase tracking-[1.2px] transition-colors cursor-pointer"
             >
-              DOWNLOAD KEYPAIR.JSON
+              DOWNLOAD BACKUP (.JSON)
             </button>
 
             <p className="font-mono text-[12px] text-[#555555]">
-              64-BYTE ED25519 · SOLANA-KEYGEN COMPATIBLE
+              WORKS WITH PHANTOM, SOLFLARE & SOLANA TOOLS
             </p>
           </div>
         </div>
@@ -235,13 +235,13 @@ export const RandomGenerator: React.FC = () => {
       <div className="bg-white border border-black p-5 space-y-4">
         <div className="space-y-1">
           <p className="text-[12px] font-bold uppercase tracking-[1.2px] text-[#555555]">
-            LOCAL VERIFICATION
+            CHECK A KEY
           </p>
           <h3 className="text-[18px] font-bold text-black">
-            Keypair derivation verifier
+            Check an existing private key
           </h3>
           <p className="text-sm text-[#222222]">
-            Paste a Base58 secret key or 64-byte JSON array to derive and confirm its public address locally.
+            Paste a private key or backup file text to see which Solana wallet address it belongs to.
           </p>
         </div>
 
@@ -249,7 +249,7 @@ export const RandomGenerator: React.FC = () => {
           <div className="flex flex-col sm:flex-row gap-2">
             <input
               type="text"
-              placeholder="Base58 secret key or [12, 34, ...]"
+              placeholder="Paste your private key or [12, 34, ...] backup text"
               value={verifyInput}
               onChange={(e) => setVerifyInput(e.target.value)}
               className="flex-1 h-12 bg-white border border-[#E5E7EB] focus:border-black px-4 text-[14px] font-mono text-[#222222] placeholder-[#555555]/40 outline-none"
@@ -258,7 +258,7 @@ export const RandomGenerator: React.FC = () => {
               onClick={handleVerify}
               className="h-12 px-5 bg-black text-white border border-black hover:bg-white hover:text-black text-[12px] font-bold uppercase tracking-[1.2px] transition-colors cursor-pointer shrink-0"
             >
-              VERIFY KEYPAIR
+              CHECK KEY
             </button>
           </div>
 
@@ -275,7 +275,7 @@ export const RandomGenerator: React.FC = () => {
               </div>
               {verifyResult.derivedPubkey && (
                 <div className="break-all select-all text-[#222222]">
-                  PUBLIC ADDRESS: <span className="font-bold text-black">{verifyResult.derivedPubkey}</span>
+                  WALLET ADDRESS: <span className="font-bold text-black">{verifyResult.derivedPubkey}</span>
                 </div>
               )}
             </div>
