@@ -66,7 +66,7 @@ export type WorkerOutMessage =
 let workerId = 0;
 let isRunning = false;
 let isPaused = false;
-let batchSize = 1000;
+let batchSize = 25;
 let matcher: PatternMatcher = () => null;
 
 // Reusable seed buffer for batch generation (e.g., 64 seeds = 2048 bytes at once for CSPRNG efficiency)

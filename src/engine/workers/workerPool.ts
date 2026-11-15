@@ -24,6 +24,7 @@ export class WorkerPool {
   // Hash rate calculation (rolling window over last 1.5 seconds)
   private progressHistory: { timestamp: number; attempts: number }[] = [];
   private lastProgressEmit = 0;
+  private progressTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor(workerCount?: number) {
     const defaultCount = typeof navigator !== 'undefined' && navigator.hardwareConcurrency
@@ -77,6 +78,17 @@ export class WorkerPool {
     for (let i = 0; i < this.workerCount; i++) {
       this.spawnWorker(i);
     }
+
+    // Emit immediately and keep telemetry ticking every 150ms while running
+    this.emitProgress(true);
+    if (this.progressTimer) {
+      clearInterval(this.progressTimer);
+    }
+    this.progressTimer = setInterval(() => {
+      if (this.isRunning && !this.isPaused) {
+        this.emitProgress(true);
+      }
+    }, 150);
   }
 
   private fallbackTimer: ReturnType<typeof setTimeout> | null = null;
@@ -218,6 +230,10 @@ export class WorkerPool {
   public stop(): void {
     this.isRunning = false;
     this.isPaused = false;
+    if (this.progressTimer) {
+      clearInterval(this.progressTimer);
+      this.progressTimer = null;
+    }
     if (this.fallbackTimer) {
       clearTimeout(this.fallbackTimer);
       this.fallbackTimer = null;
