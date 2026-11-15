@@ -25,14 +25,9 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="border-b border-black bg-white sticky top-0 z-40">
       <div className="max-w-[1152px] mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-4">
         {/* Brand */}
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-black text-white flex items-center justify-center font-mono text-xs font-bold">
-            SV
-          </div>
-          <span className="text-[12px] font-bold uppercase tracking-[1.2px] text-black">
-            SOL VANITY
-          </span>
-        </div>
+        <span className="text-[12px] font-bold uppercase tracking-[1.2px] text-black">
+          SOL VANITY
+        </span>
 
         {/* Tab Navigation */}
         <nav className="flex items-center">
