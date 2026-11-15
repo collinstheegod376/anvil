@@ -6,7 +6,6 @@ import { VanitySearch } from './components/VanitySearch';
 import { SecurityModal } from './components/SecurityModal';
 import { vanityEngine, detectHardware } from './engine';
 import type { HardwareCapabilities } from './engine/types';
-import { Shield, Terminal } from 'lucide-react';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<'random' | 'vanity'>('random');
@@ -15,22 +14,21 @@ export function App() {
   const [isRunning, setIsRunning] = useState(false);
 
   useEffect(() => {
-    // Detect hardware capabilities on app mount
-    vanityEngine.init().then((caps) => {
-      setCapabilities(caps);
-    }).catch((err) => {
-      console.warn('Failed to detect engine hardware capabilities:', err);
-      // Fallback
-      detectHardware().then(setCapabilities);
-    });
+    vanityEngine
+      .init()
+      .then((caps) => {
+        setCapabilities(caps);
+      })
+      .catch((err) => {
+        console.warn('Failed to detect engine hardware capabilities:', err);
+        detectHardware().then(setCapabilities);
+      });
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#08090d] text-gray-100 flex flex-col selection:bg-[#9945FF] selection:text-white">
-      {/* Top Persistent Security Notification */}
+    <div className="min-h-screen bg-white text-[#222222] flex flex-col selection:bg-black selection:text-white">
       <SecurityBanner />
 
-      {/* Main App Header with Tabs & Hardware Pills */}
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -38,8 +36,30 @@ export function App() {
         isRunning={isRunning}
       />
 
-      {/* Main App Content View */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* Display Hero Band */}
+      <section className="border-b border-black bg-white">
+        <div className="max-w-[1152px] mx-auto px-5 py-10 md:py-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p className="text-[12px] font-bold uppercase tracking-[1.2px] text-[#555555] mb-3">
+              CLIENT-SIDE ED25519 KEYGEN
+            </p>
+            <h2 className="text-[56px] md:text-[88px] lg:text-[112px] font-black leading-[0.92] tracking-[-0.04em] text-black">
+              SOL VANITY.
+            </h2>
+          </div>
+
+          <div className="max-w-sm space-y-2">
+            <p className="text-base text-[#222222] leading-snug">
+              Generate random Solana keypairs or search custom vanity prefixes and suffixes directly in your browser.
+            </p>
+            <p className="font-mono text-[12px] text-[#555555]">
+              0 NETWORK CALLS · SOLANA-KEYGEN COMPATIBLE
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <main className="flex-1 max-w-[1152px] w-full mx-auto px-5 py-10">
         {activeTab === 'random' ? (
           <RandomGenerator />
         ) : (
@@ -52,46 +72,33 @@ export function App() {
         )}
       </main>
 
-      {/* App Footer */}
-      <footer className="border-t border-[#1a1f2e] bg-[#0b0d13] py-8 text-xs text-gray-400">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center md:text-left">
-            <div className="flex items-center justify-center md:justify-start gap-2">
-              <span className="font-bold text-white tracking-wide">SOL VANITY</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 font-mono">
-                100% Client-Side
-              </span>
-            </div>
-            <p className="text-gray-400 text-[11px]">
-              Cryptographically secure in-browser Solana keypair generator. Zero telemetry, zero external network requests.
-            </p>
+      <footer className="border-t border-black bg-white py-5 font-mono text-[12px] text-[#555555]">
+        <div className="max-w-[1152px] mx-auto px-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <span className="font-bold text-black uppercase tracking-[1.2px]">SOL VANITY</span>
+            <span>LOCAL BROWSER EXECUTION</span>
           </div>
 
-          <div className="flex items-center gap-6 text-gray-400">
+          <div className="flex items-center gap-6">
             <button
               onClick={() => setIsSecurityModalOpen(true)}
-              className="hover:text-white transition-colors cursor-pointer flex items-center gap-1"
+              className="text-black hover:opacity-70 transition-opacity cursor-pointer uppercase tracking-[1.2px] font-bold"
             >
-              <Shield className="w-3.5 h-3.5 text-[#00C2FF]" />
-              Security Audit
+              SECURITY AUDIT
             </button>
             <a
               href="https://docs.solana.com/cli/install-solana-cli-tools"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors flex items-center gap-1"
+              className="text-black hover:opacity-70 transition-opacity uppercase tracking-[1.2px] font-bold"
             >
-              <Terminal className="w-3.5 h-3.5 text-[#14F195]" />
-              Solana CLI Docs
+              SOLANA CLI DOCS
             </a>
-            <span className="text-gray-400 font-mono text-[11px]">
-              MIT License
-            </span>
+            <span>MIT LICENSE</span>
           </div>
         </div>
       </footer>
 
-      {/* Security Details Modal */}
       <SecurityModal
         isOpen={isSecurityModalOpen}
         onClose={() => setIsSecurityModalOpen(false)}

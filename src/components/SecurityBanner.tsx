@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { ShieldCheck, WifiOff, Terminal, X, ChevronDown, ChevronUp } from 'lucide-react';
 
 export const SecurityBanner: React.FC = () => {
   const [expanded, setExpanded] = useState(false);
@@ -8,65 +7,54 @@ export const SecurityBanner: React.FC = () => {
   if (dismissed) return null;
 
   return (
-    <div className="bg-[#10141f] border-b border-[#1e2538] text-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              AIR-GAP SAFE
+    <div className="bg-black text-white border-b border-black text-[12px]">
+      <div className="max-w-[1152px] mx-auto px-5 py-3">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="px-2 py-0.5 border border-white font-mono text-[12px] uppercase tracking-[1.2px]">
+              OFFLINE SAFE
             </span>
-            <span className="text-gray-300">
-              100% In-Browser Cryptography. Zero telemetry, zero RPC calls, zero server logs.
+            <span className="font-mono text-[12px] text-white">
+              ALL KEYS GENERATED LOCALLY IN BROWSER MEMORY. ZERO TELEMETRY OR RPC CALLS.
             </span>
             <button
               onClick={() => setExpanded(!expanded)}
-              className="text-[#00C2FF] hover:underline flex items-center gap-0.5 font-medium cursor-pointer"
+              className="underline font-bold uppercase tracking-[1.2px] text-[12px] hover:opacity-80 cursor-pointer"
             >
-              {expanded ? 'Show less' : 'Verify offline instructions'}
-              {expanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+              {expanded ? 'HIDE DETAILS' : 'VERIFY OFFLINE'}
             </button>
           </div>
 
           <button
             onClick={() => setDismissed(true)}
-            className="text-gray-500 hover:text-gray-300 p-1"
-            title="Dismiss advisory"
+            className="font-mono text-[12px] uppercase tracking-[1.2px] hover:opacity-80 cursor-pointer shrink-0"
+            title="Dismiss notice"
           >
-            <X className="w-3.5 h-3.5" />
+            [X]
           </button>
         </div>
 
         {expanded && (
-          <div className="mt-3 pt-3 border-t border-[#1e2538] grid grid-cols-1 md:grid-cols-3 gap-3 text-gray-300 pb-1">
-            <div className="flex items-start gap-2 bg-[#090b10] p-2.5 rounded-lg border border-[#1a1f2e]">
-              <WifiOff className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-              <div>
-                <p className="font-semibold text-white mb-0.5">Airplane Mode Verified</p>
-                <p className="text-[11px] text-gray-400">
-                  You can turn off your Wi-Fi, Ethernet, or mobile data right now. The generator and vanity engine run entirely in your local browser sandbox.
-                </p>
-              </div>
+          <div className="mt-4 pt-4 border-t border-white/30 grid grid-cols-1 md:grid-cols-3 gap-4 pb-1">
+            <div className="border border-white/40 p-4 space-y-1">
+              <p className="font-bold uppercase tracking-[1.2px]">AIRPLANE MODE</p>
+              <p className="font-mono text-[12px] text-white/80 leading-relaxed">
+                Disconnect Wi-Fi or Ethernet after page load. Generation and vanity search run 100% locally.
+              </p>
             </div>
 
-            <div className="flex items-start gap-2 bg-[#090b10] p-2.5 rounded-lg border border-[#1a1f2e]">
-              <Terminal className="w-4 h-4 text-[#00C2FF] mt-0.5 shrink-0" />
-              <div>
-                <p className="font-semibold text-white mb-0.5">Solana CLI Standard</p>
-                <p className="text-[11px] text-gray-400 font-mono">
-                  Exported JSON files are 64-byte keypairs. Use directly with: <code className="text-[#14F195] bg-[#121622] px-1 py-0.5 rounded">solana config set --keypair my-key.json</code>.
-                </p>
-              </div>
+            <div className="border border-white/40 p-4 space-y-1">
+              <p className="font-bold uppercase tracking-[1.2px]">SOLANA CLI FORMAT</p>
+              <p className="font-mono text-[12px] text-white/80 leading-relaxed">
+                Downloaded JSON files are 64-byte arrays usable directly with solana config set --keypair.
+              </p>
             </div>
 
-            <div className="flex items-start gap-2 bg-[#090b10] p-2.5 rounded-lg border border-[#1a1f2e]">
-              <ShieldCheck className="w-4 h-4 text-[#9945FF] mt-0.5 shrink-0" />
-              <div>
-                <p className="font-semibold text-white mb-0.5">Zero Data Persistence</p>
-                <p className="text-[11px] text-gray-400">
-                  Keys exist solely in your temporary browser memory while the tab is open. If you reload or close without saving, they are permanently unrecoverable.
-                </p>
-              </div>
+            <div className="border border-white/40 p-4 space-y-1">
+              <p className="font-bold uppercase tracking-[1.2px]">ZERO PERSISTENCE</p>
+              <p className="font-mono text-[12px] text-white/80 leading-relaxed">
+                Keys live only in tab memory. Save or download any keypair before refreshing or closing.
+              </p>
             </div>
           </div>
         )}
