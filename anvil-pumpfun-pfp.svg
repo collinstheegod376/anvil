@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" fill="none">
+  <defs>
+    <linearGradient id="solanaBarPfp" x1="132" y1="261" x2="366" y2="261" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14F195" />
+      <stop offset="55%" stop-color="#0CE3C8" />
+      <stop offset="100%" stop-color="#00D1FF" />
+    </linearGradient>
+  </defs>
+
+  <!-- Solid warm off-white 1:1 Pump.fun PFP background -->
+  <rect width="1000" height="1000" fill="#F7F5F0" />
+
+  <!-- Centered Forged Solana-Anvil Emblem (safe inside circular PFP crop) -->
+  <g transform="translate(154, 86) scale(1.35)">
+    <path d="M56 164 H158 L126 206 H94 L56 164 Z" fill="#181715" />
+    <path d="M182 146 H456 V186 L372 212 H144 L182 146 Z" fill="#181715" />
+    <path d="M132 230 H322 L366 292 H176 L132 230 Z" fill="url(#solanaBarPfp)" />
+    <path d="M174 312 H332 L362 346 H382 V380 H298 L284 364 H222 L208 380 H124 V346 H144 L174 312 Z" fill="#181715" />
+  </g>
+
+  <!-- Centered Pure Vector Wordmark: ANVIL -->
+  <g fill="#181715" transform="translate(212, 650) scale(0.855)">
+    <!-- A -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M54 0 H98 L152 152 H110 L100 122 H52 L42 152 H0 L54 0 Z M61 92 H91 L76 44 L61 92 Z" />
+    <!-- N -->
+    <path d="M170 0 H210 L266 90 V0 H304 V152 H265 L208 60 V152 H170 V0 Z" />
+    <!-- V -->
+    <path d="M322 0 H365 L398 104 L431 0 H474 L420 152 H376 L322 0 Z" />
+    <!-- I -->
+    <path d="M494 0 H534 V152 H494 V0 Z" />
+    <!-- L -->
+    <path d="M562 0 H602 V116 H674 V152 H562 V0 Z" />
+  </g>
+</svg>

@@ -65,8 +65,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           }}
           className="flex items-center gap-2.5 cursor-pointer group"
         >
-          <BrandMark className="w-7 h-7 transition-transform duration-150 group-hover:-rotate-6" />
-          <span className="text-[16px] font-black tracking-[-0.03em] text-[var(--ink)]">
+          <BrandMark className="w-8 h-6 transition-transform duration-150 group-hover:-rotate-3" />
+          <span className="text-[17px] font-black tracking-[-0.03em] text-[var(--ink)]">
             ANVIL
           </span>
         </button>
