@@ -11,10 +11,6 @@ import {
   EyeOff,
   Download,
   ExternalLink,
-  Sparkles,
-  Cpu,
-  Zap,
-  SlidersHorizontal,
   FileJson,
   FileSpreadsheet,
   AlertCircle,
@@ -333,7 +329,6 @@ export const VanitySearch: React.FC<VanitySearchProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.05em] text-[#111111]/75">
-              <Sparkles className="w-3.5 h-3.5" />
               <span>
                 {isRunning
                   ? isPaused
@@ -612,24 +607,11 @@ export const VanitySearch: React.FC<VanitySearchProps> = ({
           <section className="card p-5 space-y-5 h-full flex flex-col justify-between">
             <div className="space-y-5">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="w-4 h-4 text-[var(--ink-3)]" />
-                  <h2 className="text-[15px] font-extrabold tracking-[-0.02em] text-[var(--ink)]">
-                    Compute settings
-                  </h2>
-                </div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[var(--edge)] bg-[var(--paper-2)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--ink-2)]">
-                  {capabilities?.webgpuSupported ? (
-                    <>
-                      <Zap className="w-3 h-3" />
-                      <span>WebGPU</span>
-                    </>
-                  ) : (
-                    <>
-                      <Cpu className="w-3 h-3" />
-                      <span>CPU Pool</span>
-                    </>
-                  )}
+                <h2 className="text-[15px] font-extrabold tracking-[-0.02em] text-[var(--ink)]">
+                  Compute settings
+                </h2>
+                <span className="inline-flex items-center rounded-full border border-[var(--edge)] bg-[var(--paper-2)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--ink-2)]">
+                  {capabilities?.webgpuSupported ? 'WebGPU' : 'CPU Pool'}
                 </span>
               </div>
 
@@ -761,17 +743,12 @@ export const VanitySearch: React.FC<VanitySearchProps> = ({
         </div>
 
         {matches.length === 0 ? (
-          <div className="rounded-[var(--r)] border border-dashed border-[var(--edge-strong)] bg-[var(--paper)] stripes py-10 px-4 text-center space-y-3">
-            <div className="mx-auto w-12 h-12 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] shadow-[var(--sh)] grid place-items-center -rotate-6">
-              <Sparkles className="w-5 h-5 text-[var(--ink)]" />
-            </div>
-            <div className="space-y-1">
-              <p className="text-[14px] font-extrabold text-[var(--ink)]">No matches yet</p>
-              <p className="text-[12.5px] text-[var(--ink-3)]">
-                Configure your target patterns above and hit{' '}
-                <strong className="text-[var(--ink)]">Start search</strong>.
-              </p>
-            </div>
+          <div className="rounded-[var(--r)] border border-dashed border-[var(--edge-strong)] bg-[var(--paper)] stripes py-10 px-4 text-center space-y-1">
+            <p className="text-[14px] font-extrabold text-[var(--ink)]">No matches yet</p>
+            <p className="text-[12.5px] text-[var(--ink-3)]">
+              Configure your target patterns above and hit{' '}
+              <strong className="text-[var(--ink)]">Start search</strong>.
+            </p>
           </div>
         ) : (
           <div className="space-y-3">

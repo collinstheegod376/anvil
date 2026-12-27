@@ -1,11 +1,6 @@
 import React from 'react';
 import {
-  KeyRound,
-  Sparkles,
-  ShieldCheck,
   PanelLeftClose,
-  Cpu,
-  Zap,
   ExternalLink,
   X,
   ArrowUpRight,
@@ -33,30 +28,10 @@ const NAV_ITEMS: {
   id: AnvilTab;
   label: string;
   shortcut: string;
-  bgVar: string;
-  Icon: React.FC<{ className?: string }>;
 }[] = [
-  {
-    id: 'random',
-    label: 'Instant Wallet',
-    shortcut: '1',
-    bgVar: 'var(--cyan)',
-    Icon: KeyRound,
-  },
-  {
-    id: 'vanity',
-    label: 'Vanity Finder',
-    shortcut: '2',
-    bgVar: 'var(--yellow)',
-    Icon: Sparkles,
-  },
-  {
-    id: 'verify',
-    label: 'Key Verifier',
-    shortcut: '3',
-    bgVar: 'var(--mint)',
-    Icon: ShieldCheck,
-  },
+  { id: 'random', label: 'Instant Wallet', shortcut: '1' },
+  { id: 'vanity', label: 'Vanity Finder', shortcut: '2' },
+  { id: 'verify', label: 'Key Verifier', shortcut: '3' },
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -124,7 +99,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             Tools
           </div>
           <nav className="space-y-1" aria-label="Anvil tools">
-            {NAV_ITEMS.map(({ id, label, shortcut, bgVar, Icon }) => {
+            {NAV_ITEMS.map(({ id, label, shortcut }) => {
               const isActive = activeTab === id;
               return (
                 <button
@@ -134,21 +109,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     onTabChange(id);
                     onCloseMobile();
                   }}
-                  className={`w-full h-10 px-2.5 rounded-[8px] border flex items-center justify-between gap-2 text-[13.5px] font-bold transition-all cursor-pointer group ${
+                  className={`w-full h-10 px-3 rounded-[8px] border flex items-center justify-between gap-2 text-[13.5px] font-bold transition-all cursor-pointer ${
                     isActive
                       ? 'border-[var(--edge)] bg-[var(--ink)] text-[var(--paper)] shadow-[var(--sh-sm)]'
                       : 'border-transparent text-[var(--ink)] hover:border-[var(--edge)] hover:bg-[var(--surface)]'
                   }`}
                 >
-                  <span className="flex items-center gap-2.5 min-w-0">
-                    <span
-                      className="cat-icon w-6 h-6 group-hover:-rotate-6"
-                      style={{ backgroundColor: bgVar }}
-                    >
-                      <Icon className="w-3.5 h-3.5" />
-                    </span>
-                    <span className="truncate">{label}</span>
-                  </span>
+                  <span className="truncate">{label}</span>
 
                   <span className="flex items-center gap-1.5 shrink-0">
                     {id === 'vanity' && isRunning && (
@@ -211,20 +178,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Hardware Readiness Box */}
         <div className="px-0.5">
-          <div className="rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] p-3 space-y-2 shadow-[var(--sh-sm)]">
+          <div className="rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] p-3 space-y-1.5 shadow-[var(--sh-sm)]">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="cat-icon w-6 h-6 bg-[var(--acid)]">
-                  {capabilities?.webgpuSupported ? (
-                    <Zap className="w-3.5 h-3.5" />
-                  ) : (
-                    <Cpu className="w-3.5 h-3.5" />
-                  )}
-                </span>
-                <span className="text-[12px] font-bold text-[var(--ink)]">
-                  {capabilities?.webgpuSupported ? 'WebGPU Ready' : 'CPU Workers'}
-                </span>
-              </div>
+              <span className="text-[12px] font-bold text-[var(--ink)]">
+                {capabilities?.webgpuSupported ? 'WebGPU Ready' : 'CPU Workers'}
+              </span>
               <span className="font-mono text-[11px] font-semibold text-[var(--ink-3)] tabular-nums">
                 {cpuCores} cores
               </span>
@@ -236,7 +194,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
       </div>
 
-      {/* Bottom CTA & Links (Jellykit yellow bottom button motif) */}
+      {/* Bottom CTA & Links */}
       <div className="p-3 border-t border-[var(--edge)] space-y-2.5 shrink-0">
         <button
           type="button"
@@ -246,8 +204,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           }}
           className="btn btn-yellow w-full h-10 text-[13px]"
         >
-          <ShieldCheck className="w-4 h-4" />
-          <span>Privacy &amp; Safety</span>
+          Privacy &amp; Safety
         </button>
 
         <div className="flex items-center justify-between px-1 text-[11.5px] font-medium text-[var(--ink-3)]">

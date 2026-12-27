@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from 'react';
-import { KeyRound, Sparkles, ShieldCheck } from 'lucide-react';
 import { Header, type AnvilTab } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import type { PresetDefinition } from './components/presets';
@@ -12,40 +11,17 @@ import { vanityEngine, detectHardware } from './engine';
 import type { HardwareCapabilities } from './engine/types';
 import type { VanityPattern } from './core/types';
 
-const THEME_STORAGE_KEY = 'anvil-theme';
-
-function getInitialTheme(): 'light' | 'dark' {
-  if (typeof window === 'undefined') return 'light';
-  try {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'dark' || saved === 'light') return saved;
-  } catch {
-    // Ignore storage access errors in restricted contexts
-  }
-  return 'light';
-}
-
 export function App() {
   const [activeTab, setActiveTab] = useState<AnvilTab>('random');
   const [isSecurityModalOpen, setIsSecurityModalOpen] = useState(false);
   const [capabilities, setCapabilities] = useState<HardwareCapabilities | null>(null);
   const [isRunning, setIsRunning] = useState(false);
   const [matchCount, setMatchCount] = useState(0);
-  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [patterns, setPatterns] = useState<VanityPattern[]>([
     { id: '1', text: 'SOL', position: 'prefix', caseSensitive: false, enabled: true },
   ]);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage access errors
-    }
-  }, [theme]);
 
   useEffect(() => {
     vanityEngine
@@ -132,8 +108,6 @@ export function App() {
           onTabChange={setActiveTab}
           onOpenSecurityModal={() => setIsSecurityModalOpen(true)}
           isRunning={isRunning}
-          theme={theme}
-          onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
           sidebarCollapsed={sidebarCollapsed}
           onExpandSidebar={() => setSidebarCollapsed(false)}
           onOpenMobileNav={() => setMobileNavOpen(true)}
@@ -143,16 +117,11 @@ export function App() {
 
         <main className="flex-1 overflow-y-auto" data-cat={activeCategory}>
           <div className="max-w-[920px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-            {/* Editorial Jellykit Hero Header */}
+            {/* Editorial Hero Header */}
             <section className="space-y-3" data-cat="vanity">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="display text-[32px] sm:text-[42px] text-[var(--ink)]">
-                  Anvil.
-                </h1>
-                <span className="inline-flex items-center rounded-full border border-[var(--edge)] bg-[var(--yellow)] px-2.5 py-1 text-[12px] leading-none font-bold text-[#111111] shadow-[var(--sh-sm)]">
-                  Zero-network
-                </span>
-              </div>
+              <h1 className="display text-[32px] sm:text-[42px] text-[var(--ink)]">
+                Anvil.
+              </h1>
               <p className="text-[18px] sm:text-[22px] font-extrabold tracking-[-0.03em] leading-[1.15] text-[var(--ink)]">
                 Where custom keys get{' '}
                 <span className="mark">hammered out.</span>
@@ -164,7 +133,7 @@ export function App() {
               </p>
             </section>
 
-            {/* Segmented Mode Switcher (Jellykit workspace tabs) */}
+            {/* Segmented Mode Switcher */}
             <div className="segmented" role="tablist" aria-label="Anvil workspace modes">
               <button
                 type="button"
@@ -175,7 +144,6 @@ export function App() {
                   activeTab === 'random' ? 'segmented-item-active' : ''
                 }`}
               >
-                <KeyRound className="w-3.5 h-3.5 shrink-0" />
                 <span>Instant Wallet</span>
               </button>
 
@@ -188,7 +156,6 @@ export function App() {
                   activeTab === 'vanity' ? 'segmented-item-active' : ''
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5 shrink-0" />
                 <span>Vanity Finder</span>
                 {isRunning && (
                   <span className="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse" />
@@ -204,7 +171,6 @@ export function App() {
                   activeTab === 'verify' ? 'segmented-item-active' : ''
                 }`}
               >
-                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                 <span>Key Verifier</span>
               </button>
             </div>
@@ -232,7 +198,7 @@ export function App() {
           </div>
         </main>
 
-        {/* Signature Jellykit Bottom Status Bar */}
+        {/* Bottom Status Bar */}
         <footer className="h-9 px-4 sm:px-6 border-t border-[var(--edge)] bg-[var(--paper)] flex items-center justify-between gap-4 text-[12px] text-[var(--ink-3)] shrink-0">
           <span className="local-note truncate">
             Generated with crypto.getRandomValues · Ed25519
