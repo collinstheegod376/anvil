@@ -4,36 +4,47 @@ interface BrandMarkProps {
   className?: string;
 }
 
-export const BrandMark: React.FC<BrandMarkProps> = ({ className = 'w-8 h-6' }) => {
+export const BrandMark: React.FC<BrandMarkProps> = ({ className = 'h-[22px] w-auto' }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="44 136 424 256"
+      viewBox="0 0 662 156"
       fill="none"
       className={className}
-      aria-hidden="true"
+      aria-label="Anvil"
     >
       <defs>
         <linearGradient
-          id="anvilSolanaBar"
-          x1="132"
-          y1="261"
-          x2="366"
-          y2="261"
+          id="anvilWordmarkSolana"
+          x1="22"
+          y1="88"
+          x2="90"
+          y2="68"
           gradientUnits="userSpaceOnUse"
         >
           <stop offset="0%" stopColor="#14F195" />
-          <stop offset="55%" stopColor="#0CE3C8" />
-          <stop offset="100%" stopColor="#00D1FF" />
+          <stop offset="50%" stopColor="#1BC8D8" />
+          <stop offset="100%" stopColor="#8B5CF6" />
         </linearGradient>
       </defs>
-      <path d="M56 164 H158 L126 206 H94 L56 164 Z" fill="#181715" />
-      <path d="M182 146 H456 V186 L372 212 H144 L182 146 Z" fill="#181715" />
-      <path d="M132 230 H322 L366 292 H176 L132 230 Z" fill="url(#anvilSolanaBar)" />
-      <path
-        d="M174 312 H332 L362 346 H382 V380 H298 L284 364 H222 L208 380 H124 V346 H144 L174 312 Z"
-        fill="#181715"
-      />
+
+      {/* A: Top cap */}
+      <path d="M56 0 H102 L118 40 H40 L56 0 Z" fill="currentColor" />
+      {/* A: Middle Solana gradient bar */}
+      <path d="M33 58 H88 L72 98 H17 L33 58 Z" fill="url(#anvilWordmarkSolana)" />
+      {/* A: Bottom-left bar */}
+      <path d="M16 116 H95 L79 156 H0 L16 116 Z" fill="currentColor" />
+      {/* A: Right diagonal leg */}
+      <path d="M88 58 H125 L164 156 H124 L88 58 Z" fill="currentColor" />
+
+      {/* N */}
+      <path d="M180 0 H217 L276 92 V0 H312 V156 H275 L216 64 V156 H180 V0 Z" fill="currentColor" />
+      {/* V */}
+      <path d="M326 0 H367 L401 106 L435 0 H476 L422 156 H380 L326 0 Z" fill="currentColor" />
+      {/* I */}
+      <path d="M492 0 H530 V156 H492 V0 Z" fill="currentColor" />
+      {/* L */}
+      <path d="M554 0 H592 V120 H662 V156 H554 V0 Z" fill="currentColor" />
     </svg>
   );
 };

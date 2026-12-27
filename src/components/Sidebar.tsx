@@ -63,12 +63,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onTabChange('random');
             onCloseMobile();
           }}
-          className="flex items-center gap-2.5 cursor-pointer group"
+          className="flex items-center cursor-pointer text-[var(--ink)] hover:opacity-80 transition-opacity"
+          aria-label="Anvil home"
         >
-          <BrandMark className="w-8 h-6 transition-transform duration-150 group-hover:-rotate-3" />
-          <span className="text-[17px] font-black tracking-[-0.03em] text-[var(--ink)]">
-            ANVIL
-          </span>
+          <BrandMark className="h-[20px] w-auto" />
         </button>
 
         <button

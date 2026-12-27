@@ -1,15 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="solanaBar" x1="126" y1="264" x2="366" y2="264" gradientUnits="userSpaceOnUse">
+    <radialGradient id="obsidianFav" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#1A1E26" />
+      <stop offset="65%" stop-color="#0E1015" />
+      <stop offset="100%" stop-color="#090A0D" />
+    </radialGradient>
+    <linearGradient id="solanaAFav" x1="22" y1="88" x2="90" y2="68" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#14F195" />
-      <stop offset="55%" stop-color="#0CE3C8" />
-      <stop offset="100%" stop-color="#00D1FF" />
+      <stop offset="50%" stop-color="#1BC8D8" />
+      <stop offset="100%" stop-color="#8B5CF6" />
     </linearGradient>
   </defs>
 
-  <rect width="512" height="512" rx="108" fill="#F7F5F0" />
-  <path d="M56 164 H158 L126 206 H94 L56 164 Z" fill="#181715" />
-  <path d="M182 146 H456 V186 L372 212 H144 L182 146 Z" fill="#181715" />
-  <path d="M132 230 H322 L366 292 H176 L132 230 Z" fill="url(#solanaBar)" />
-  <path d="M174 312 H332 L362 346 H382 V380 H298 L284 364 H222 L208 380 H124 V346 H144 L174 312 Z" fill="#181715" />
+  <rect width="512" height="512" rx="108" fill="url(#obsidianFav)" />
+
+  <g transform="translate(88, 100) scale(2.04)">
+    <path d="M56 0 H102 L118 40 H40 L56 0 Z" fill="#F7F5F0" />
+    <path d="M33 58 H88 L72 98 H17 L33 58 Z" fill="url(#solanaAFav)" />
+    <path d="M16 116 H95 L79 156 H0 L16 116 Z" fill="#F7F5F0" />
+    <path d="M88 58 H125 L164 156 H124 L88 58 Z" fill="#F7F5F0" />
+  </g>
 </svg>

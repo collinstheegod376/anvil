@@ -1,34 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" fill="none">
   <defs>
-    <linearGradient id="solanaBarPfp" x1="132" y1="261" x2="366" y2="261" gradientUnits="userSpaceOnUse">
+    <radialGradient id="obsidianBg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#1A1E26" />
+      <stop offset="65%" stop-color="#0E1015" />
+      <stop offset="100%" stop-color="#090A0D" />
+    </radialGradient>
+    <linearGradient id="solanaA" x1="22" y1="88" x2="90" y2="68" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#14F195" />
-      <stop offset="55%" stop-color="#0CE3C8" />
-      <stop offset="100%" stop-color="#00D1FF" />
+      <stop offset="50%" stop-color="#1BC8D8" />
+      <stop offset="100%" stop-color="#8B5CF6" />
     </linearGradient>
   </defs>
 
-  <!-- Solid warm off-white 1:1 Pump.fun PFP background -->
-  <rect width="1000" height="1000" fill="#F7F5F0" />
+  <!-- Deep obsidian-slate 1:1 Pump.fun PFP background -->
+  <rect width="1000" height="1000" fill="url(#obsidianBg)" />
 
-  <!-- Centered Forged Solana-Anvil Emblem (safe inside circular PFP crop) -->
-  <g transform="translate(154, 86) scale(1.35)">
-    <path d="M56 164 H158 L126 206 H94 L56 164 Z" fill="#181715" />
-    <path d="M182 146 H456 V186 L372 212 H144 L182 146 Z" fill="#181715" />
-    <path d="M132 230 H322 L366 292 H176 L132 230 Z" fill="url(#solanaBarPfp)" />
-    <path d="M174 312 H332 L362 346 H382 V380 H298 L284 364 H222 L208 380 H124 V346 H144 L174 312 Z" fill="#181715" />
-  </g>
+  <!-- Centered Integrated Solana-A ANVIL Wordmark (circle-safe margins) -->
+  <g transform="translate(114, 412) scale(1.135)">
+    <!-- A: Top cap -->
+    <path d="M56 0 H102 L118 40 H40 L56 0 Z" fill="#F7F5F0" />
+    <!-- A: Middle Solana gradient bar -->
+    <path d="M33 58 H88 L72 98 H17 L33 58 Z" fill="url(#solanaA)" />
+    <!-- A: Bottom-left bar -->
+    <path d="M16 116 H95 L79 156 H0 L16 116 Z" fill="#F7F5F0" />
+    <!-- A: Right diagonal leg -->
+    <path d="M88 58 H125 L164 156 H124 L88 58 Z" fill="#F7F5F0" />
 
-  <!-- Centered Pure Vector Wordmark: ANVIL -->
-  <g fill="#181715" transform="translate(212, 650) scale(0.855)">
-    <!-- A -->
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M54 0 H98 L152 152 H110 L100 122 H52 L42 152 H0 L54 0 Z M61 92 H91 L76 44 L61 92 Z" />
     <!-- N -->
-    <path d="M170 0 H210 L266 90 V0 H304 V152 H265 L208 60 V152 H170 V0 Z" />
+    <path d="M180 0 H217 L276 92 V0 H312 V156 H275 L216 64 V156 H180 V0 Z" fill="#F7F5F0" />
+
     <!-- V -->
-    <path d="M322 0 H365 L398 104 L431 0 H474 L420 152 H376 L322 0 Z" />
+    <path d="M326 0 H367 L401 106 L435 0 H476 L422 156 H380 L326 0 Z" fill="#F7F5F0" />
+
     <!-- I -->
-    <path d="M494 0 H534 V152 H494 V0 Z" />
+    <path d="M492 0 H530 V156 H492 V0 Z" fill="#F7F5F0" />
+
     <!-- L -->
-    <path d="M562 0 H602 V116 H674 V152 H562 V0 Z" />
+    <path d="M554 0 H592 V120 H662 V156 H554 V0 Z" fill="#F7F5F0" />
   </g>
 </svg>
