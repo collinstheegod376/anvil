@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ChevronDown, ChevronUp, WifiOff, Wallet, ShieldAlert, X } from 'lucide-react';
 
 export const SecurityBanner: React.FC = () => {
   const [expanded, setExpanded] = useState(false);
@@ -7,53 +8,66 @@ export const SecurityBanner: React.FC = () => {
   if (dismissed) return null;
 
   return (
-    <div className="bg-black text-white border-b border-black text-[12px]">
-      <div className="max-w-[1152px] mx-auto px-5 py-3">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 flex-wrap">
-            <span className="px-2 py-0.5 border border-white font-mono text-[12px] uppercase tracking-[1.2px]">
-              100% PRIVATE
+    <div className="bg-[var(--paper-2)] border-b border-[var(--edge)] text-[12.5px] shrink-0">
+      <div className="max-w-[920px] mx-auto px-4 sm:px-6 py-2">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 flex-wrap min-w-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--edge)] bg-[var(--mint)] px-2.5 py-0.5 text-[11px] font-bold text-[#111111]">
+              100% Local
             </span>
-            <span className="font-mono text-[12px] text-white">
-              YOUR WALLET IS CREATED ONLY ON YOUR DEVICE. NOTHING IS EVER SENT OR SAVED.
+            <span className="text-[var(--ink-2)] font-medium truncate sm:whitespace-normal">
+              Keys are generated only in your browser — nothing is ever sent or saved online.
             </span>
             <button
+              type="button"
               onClick={() => setExpanded(!expanded)}
-              className="underline font-bold uppercase tracking-[1.2px] text-[12px] hover:opacity-80 cursor-pointer"
+              className="inline-flex items-center gap-1 font-semibold text-[var(--ink)] underline decoration-[var(--edge-strong)] underline-offset-2 hover:opacity-75 cursor-pointer"
             >
-              {expanded ? 'HIDE DETAILS' : 'LEARN MORE'}
+              <span>{expanded ? 'Hide details' : 'Learn more'}</span>
+              {expanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
             </button>
           </div>
 
           <button
+            type="button"
             onClick={() => setDismissed(true)}
-            className="font-mono text-[12px] uppercase tracking-[1.2px] hover:opacity-80 cursor-pointer shrink-0"
+            className="w-6 h-6 rounded-[var(--r-sm)] grid place-items-center text-[var(--ink-3)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer shrink-0"
             title="Dismiss notice"
+            aria-label="Dismiss privacy notice"
           >
-            [X]
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
 
         {expanded && (
-          <div className="mt-4 pt-4 border-t border-white/30 grid grid-cols-1 md:grid-cols-3 gap-4 pb-1">
-            <div className="border border-white/40 p-4 space-y-1">
-              <p className="font-bold uppercase tracking-[1.2px]">WORKS OFFLINE</p>
-              <p className="font-mono text-[12px] text-white/80 leading-relaxed">
-                You can turn off Wi-Fi or mobile data after the page loads and everything still works.
+          <div className="mt-3 pt-3 border-t border-[var(--edge)] grid grid-cols-1 md:grid-cols-3 gap-3 pb-1.5 anim-fade">
+            <div className="card-flat p-3.5 space-y-1">
+              <div className="flex items-center gap-2 font-bold text-[var(--ink)] text-[12.5px]">
+                <WifiOff className="w-3.5 h-3.5 text-[var(--ink-3)]" />
+                <span>Works offline</span>
+              </div>
+              <p className="text-[12px] text-[var(--ink-3)] leading-relaxed">
+                Disconnect Wi-Fi or mobile data after the page loads and every tool keeps working.
               </p>
             </div>
 
-            <div className="border border-white/40 p-4 space-y-1">
-              <p className="font-bold uppercase tracking-[1.2px]">READY FOR WALLETS</p>
-              <p className="font-mono text-[12px] text-white/80 leading-relaxed">
-                Copy your private key into Phantom or Solflare, or download a backup file.
+            <div className="card-flat p-3.5 space-y-1">
+              <div className="flex items-center gap-2 font-bold text-[var(--ink)] text-[12.5px]">
+                <Wallet className="w-3.5 h-3.5 text-[var(--ink-3)]" />
+                <span>Wallet compatible</span>
+              </div>
+              <p className="text-[12px] text-[var(--ink-3)] leading-relaxed">
+                Import Base58 keys into Phantom or Solflare, or export Solana CLI JSON backups.
               </p>
             </div>
 
-            <div className="border border-white/40 p-4 space-y-1">
-              <p className="font-bold uppercase tracking-[1.2px]">NOT SAVED ONLINE</p>
-              <p className="font-mono text-[12px] text-white/80 leading-relaxed">
-                Your keys disappear when you close or refresh this tab. Save them somewhere safe first.
+            <div className="card-flat p-3.5 space-y-1">
+              <div className="flex items-center gap-2 font-bold text-[var(--ink)] text-[12.5px]">
+                <ShieldAlert className="w-3.5 h-3.5 text-[var(--ink-3)]" />
+                <span>Memory only</span>
+              </div>
+              <p className="text-[12px] text-[var(--ink-3)] leading-relaxed">
+                Keys disappear as soon as you close or refresh this tab. Save backups locally first.
               </p>
             </div>
           </div>

@@ -1,17 +1,51 @@
-import { useState, useEffect } from 'react';
-import { Header } from './components/Header';
+import { useState, useEffect, useCallback } from 'react';
+import { KeyRound, Sparkles, ShieldCheck } from 'lucide-react';
+import { Header, type AnvilTab } from './components/Header';
+import { Sidebar } from './components/Sidebar';
+import type { PresetDefinition } from './components/presets';
 import { SecurityBanner } from './components/SecurityBanner';
 import { RandomGenerator } from './components/RandomGenerator';
 import { VanitySearch } from './components/VanitySearch';
+import { KeyVerifier } from './components/KeyVerifier';
 import { SecurityModal } from './components/SecurityModal';
 import { vanityEngine, detectHardware } from './engine';
 import type { HardwareCapabilities } from './engine/types';
+import type { VanityPattern } from './core/types';
+
+const THEME_STORAGE_KEY = 'anvil-theme';
+
+function getInitialTheme(): 'light' | 'dark' {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    // Ignore storage access errors in restricted contexts
+  }
+  return 'light';
+}
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<'random' | 'vanity'>('random');
+  const [activeTab, setActiveTab] = useState<AnvilTab>('random');
   const [isSecurityModalOpen, setIsSecurityModalOpen] = useState(false);
   const [capabilities, setCapabilities] = useState<HardwareCapabilities | null>(null);
   const [isRunning, setIsRunning] = useState(false);
+  const [matchCount, setMatchCount] = useState(0);
+  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [patterns, setPatterns] = useState<VanityPattern[]>([
+    { id: '1', text: 'SOL', position: 'prefix', caseSensitive: false, enabled: true },
+  ]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [theme]);
 
   useEffect(() => {
     vanityEngine
@@ -25,79 +59,189 @@ export function App() {
       });
   }, []);
 
-  return (
-    <div className="min-h-screen bg-white text-[#222222] flex flex-col selection:bg-black selection:text-white">
-      <SecurityBanner />
+  // Keyboard shortcuts: 1, 2, 3 to switch tools when not typing in an input
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key === '1') setActiveTab('random');
+      else if (e.key === '2') setActiveTab('vanity');
+      else if (e.key === '3') setActiveTab('verify');
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
-      <Header
+  const handleSelectPreset = useCallback(
+    (preset: PresetDefinition) => {
+      setActiveTab('vanity');
+      if (isRunning) return;
+      setPatterns((prev) => {
+        const exists = prev.some(
+          (p) =>
+            p.text.toLowerCase() === preset.text.toLowerCase() &&
+            p.position === preset.position
+        );
+        if (exists) return prev;
+        return [
+          ...prev,
+          {
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            text: preset.text,
+            position: preset.position,
+            caseSensitive: preset.caseSensitive,
+            enabled: true,
+          },
+        ];
+      });
+    },
+    [isRunning]
+  );
+
+  const activeCategory =
+    activeTab === 'random' ? 'wallet' : activeTab === 'vanity' ? 'vanity' : 'verify';
+
+  return (
+    <div className="h-screen w-full overflow-hidden flex bg-[var(--paper)] text-[var(--ink)]">
+      <Sidebar
         activeTab={activeTab}
         onTabChange={setActiveTab}
+        onSelectPreset={handleSelectPreset}
         onOpenSecurityModal={() => setIsSecurityModalOpen(true)}
+        capabilities={capabilities}
         isRunning={isRunning}
+        matchCount={matchCount}
+        collapsed={sidebarCollapsed}
+        onCollapse={() => setSidebarCollapsed(true)}
+        mobileOpen={mobileNavOpen}
+        onCloseMobile={() => setMobileNavOpen(false)}
       />
 
-      {/* Display Hero Band */}
-      <section className="border-b border-black bg-white">
-        <div className="max-w-[1152px] mx-auto px-5 py-10 md:py-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <p className="text-[12px] font-bold uppercase tracking-[1.2px] text-[#555555] mb-3">
-              PRIVATE WALLET GENERATOR
-            </p>
-            <h2 className="text-[56px] md:text-[88px] lg:text-[112px] font-black leading-[0.92] tracking-[-0.04em] text-black">
-              SOL VANITY.
-            </h2>
-          </div>
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+        <Header
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          onOpenSecurityModal={() => setIsSecurityModalOpen(true)}
+          isRunning={isRunning}
+          theme={theme}
+          onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+          sidebarCollapsed={sidebarCollapsed}
+          onExpandSidebar={() => setSidebarCollapsed(false)}
+          onOpenMobileNav={() => setMobileNavOpen(true)}
+        />
 
-          <div className="max-w-sm space-y-2">
-            <p className="text-base text-[#222222] leading-snug">
-              Create random Solana wallets or search for custom wallet addresses right in your browser.
-            </p>
-            <p className="font-mono text-[12px] text-[#555555]">
-              100% PRIVATE · RUNS ON YOUR DEVICE
-            </p>
-          </div>
-        </div>
-      </section>
+        <SecurityBanner />
 
-      <main className="flex-1 max-w-[1152px] w-full mx-auto px-5 py-10">
-        {activeTab === 'random' ? (
-          <RandomGenerator />
-        ) : (
-          <VanitySearch
-            engine={vanityEngine}
-            capabilities={capabilities}
-            isRunning={isRunning}
-            setIsRunning={setIsRunning}
-          />
-        )}
-      </main>
+        <main className="flex-1 overflow-y-auto" data-cat={activeCategory}>
+          <div className="max-w-[920px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+            {/* Editorial Jellykit Hero Header */}
+            <section className="space-y-3" data-cat="vanity">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="display text-[32px] sm:text-[42px] text-[var(--ink)]">
+                  Anvil.
+                </h1>
+                <span className="inline-flex items-center rounded-full border border-[var(--edge)] bg-[var(--yellow)] px-2.5 py-1 text-[12px] leading-none font-bold text-[#111111] shadow-[var(--sh-sm)]">
+                  Zero-network
+                </span>
+              </div>
+              <p className="text-[18px] sm:text-[22px] font-extrabold tracking-[-0.03em] leading-[1.15] text-[var(--ink)]">
+                Where custom keys get{' '}
+                <span className="mark">hammered out.</span>
+              </p>
+              <p className="text-[13.5px] text-[var(--ink-3)] max-w-2xl">
+                Create instant Solana Ed25519 wallets, mine custom Base58 prefixes or suffixes with
+                WebGPU and multi-core workers, or verify existing private keys — right in your
+                browser.
+              </p>
+            </section>
 
-      <footer className="border-t border-black bg-white py-5 font-mono text-[12px] text-[#555555]">
-        <div className="max-w-[1152px] mx-auto px-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <span className="font-bold text-black uppercase tracking-[1.2px]">SOL VANITY</span>
-            <span>RUNS ON YOUR DEVICE</span>
-          </div>
+            {/* Segmented Mode Switcher (Jellykit workspace tabs) */}
+            <div className="segmented" role="tablist" aria-label="Anvil workspace modes">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'random'}
+                onClick={() => setActiveTab('random')}
+                className={`segmented-item ${
+                  activeTab === 'random' ? 'segmented-item-active' : ''
+                }`}
+              >
+                <KeyRound className="w-3.5 h-3.5 shrink-0" />
+                <span>Instant Wallet</span>
+              </button>
 
-          <div className="flex items-center gap-6">
-            <button
-              onClick={() => setIsSecurityModalOpen(true)}
-              className="text-black hover:opacity-70 transition-opacity cursor-pointer uppercase tracking-[1.2px] font-bold"
-            >
-              HOW IT WORKS
-            </button>
-            <a
-              href="https://docs.solana.com/cli/install-solana-cli-tools"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-black hover:opacity-70 transition-opacity uppercase tracking-[1.2px] font-bold"
-            >
-              SOLANA DOCS
-            </a>
-            <span>MIT LICENSE</span>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'vanity'}
+                onClick={() => setActiveTab('vanity')}
+                className={`segmented-item ${
+                  activeTab === 'vanity' ? 'segmented-item-active' : ''
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                <span>Vanity Finder</span>
+                {isRunning && (
+                  <span className="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'verify'}
+                onClick={() => setActiveTab('verify')}
+                className={`segmented-item ${
+                  activeTab === 'verify' ? 'segmented-item-active' : ''
+                }`}
+              >
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                <span>Key Verifier</span>
+              </button>
+            </div>
+
+            {/* Active Tool Workspace */}
+            <div className={activeTab === 'random' ? 'block anim-workspace' : 'hidden'}>
+              <RandomGenerator />
+            </div>
+
+            <div className={activeTab === 'vanity' ? 'block anim-workspace' : 'hidden'}>
+              <VanitySearch
+                engine={vanityEngine}
+                capabilities={capabilities}
+                isRunning={isRunning}
+                setIsRunning={setIsRunning}
+                onMatchCountChange={setMatchCount}
+                patterns={patterns}
+                setPatterns={setPatterns}
+              />
+            </div>
+
+            <div className={activeTab === 'verify' ? 'block anim-workspace' : 'hidden'}>
+              <KeyVerifier />
+            </div>
           </div>
-        </div>
-      </footer>
+        </main>
+
+        {/* Signature Jellykit Bottom Status Bar */}
+        <footer className="h-9 px-4 sm:px-6 border-t border-[var(--edge)] bg-[var(--paper)] flex items-center justify-between gap-4 text-[12px] text-[var(--ink-3)] shrink-0">
+          <span className="local-note truncate">
+            Generated with crypto.getRandomValues · Ed25519
+          </span>
+          <span className="hidden sm:inline font-medium shrink-0">
+            Runs in this browser · nothing uploaded
+          </span>
+        </footer>
+      </div>
 
       <SecurityModal
         isOpen={isSecurityModalOpen}
